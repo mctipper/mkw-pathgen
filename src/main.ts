@@ -1,5 +1,5 @@
 import './style.css';
-import { syncElementToImage, syncElementWidthToImage, syncIconsToImage } from './ui/syncToBase';
+import { syncElementToImage, syncIconsToImage } from './ui/syncToBase';
 import { renderTrackIcons } from './ui/renderTrackIcons';
 import { disableGenerateButton } from './ui/toggleGenerateButton';
 import { handleGenerateButtonClick } from './logic/handleGenerateButtonClick';
@@ -16,7 +16,6 @@ async function init() {
   const refs = {
     trackIconLayer: document.querySelector<HTMLElement>('.track-icons-layer'),
     mapImg: document.querySelector<HTMLImageElement>('.base-map'),
-    pathGenControls: document.querySelector<HTMLImageElement>('.map-controls'),
     generateButton: document.querySelector<HTMLButtonElement>('.generate-button'),
     pathModeSelect: document.querySelector<HTMLSelectElement>('.path-options-dropdown'),
     selectedTrackEndCheck: document.querySelector<HTMLInputElement>('.selected-track-end'),
@@ -37,7 +36,6 @@ async function init() {
   const {
     trackIconLayer,
     mapImg,
-    pathGenControls,
     generateButton,
     pathModeSelect,
     selectedTrackEndCheck,
@@ -45,7 +43,6 @@ async function init() {
   } = refs as {
     trackIconLayer: HTMLElement;
     mapImg: HTMLImageElement;
-    pathGenControls: HTMLImageElement;
     generateButton: HTMLButtonElement;
     pathModeSelect: HTMLSelectElement;
     selectedTrackEndCheck: HTMLInputElement;
@@ -73,7 +70,6 @@ async function init() {
   // sync to base image size
   function sync() {
     syncElementToImage(trackIconLayer, mapImg);
-    syncElementWidthToImage(pathGenControls, mapImg);
     syncIconsToImage(mapImg);
   }
 

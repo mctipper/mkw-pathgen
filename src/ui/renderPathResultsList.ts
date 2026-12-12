@@ -16,6 +16,7 @@ export function renderPathResultsList(pathModeValue: string, path: string[]) {
   if (path.length === 0) {
     // if a path could not be found (i.e. Rainbow Road selected without 'end with selected')
     pathResultsText.innerHTML = "No Path Found from Selected Track";
+    return;
   }
 
   // generate a title
