@@ -7,8 +7,8 @@
   <title>Mario Kart World Path Generator</title>
   <link rel="icon" href="/mkw-pathgen/favicon.ico" type="image/x-icon" />
   <link href="https://fonts.cdnfonts.com/css/super-mario-256" rel="stylesheet">
-  <script type="module" crossorigin src="/mkw-pathgen/assets/index-BWRPCaub.js"></script>
-  <link rel="stylesheet" crossorigin href="/mkw-pathgen/assets/index-B-Pk5sv9.css">
+  <script type="module" crossorigin src="/mkw-pathgen/assets/index-B4bJXm_U.js"></script>
+  <link rel="stylesheet" crossorigin href="/mkw-pathgen/assets/index-C8X7sNWk.css">
 </head>
 
 <body>
@@ -45,6 +45,7 @@
                 <select class="path-options-dropdown" required>
                   <option value="gp" default>Grand Prix</option>
                   <option value="kt">Knockout Tour</option>
+                  <option value="custom">Custom</option>
                   <optgroup label="---VS Mode---"></optgroup>
                   <option value="vs3">3 Races</option>
                   <option value="vs4">4 Races</option>
@@ -62,6 +63,11 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="custom-controls" hidden>
+          <button type="button" class="custom-back-button" disabled>Back</button>
+          <button type="button" class="custom-clear-button" disabled>Clear</button>
+          <button type="button" class="custom-done-button" disabled>Done</button>
         </div>
         <div class="path-results-text" id="generated-path"></div>
       </div>
