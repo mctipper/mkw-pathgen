@@ -2,7 +2,8 @@ import { setSelectedTrack } from '../stores/SelectedTrackStore';
 import { getAllTrackIcons } from '../ui/getAllTrackIcons';
 import type { Track } from '../types/track';
 import { disableGenerateButton, enableGenerateButton } from './toggleGenerateButton';
-import { resetPathLines } from './renderPathLines'
+import { resetPathLines } from './renderPathLines';
+import { isCustomMode } from '../logic/customTraverse';
 
 export function updateTrackSelection(
     icon: HTMLImageElement,
@@ -18,7 +19,7 @@ export function updateTrackSelection(
     trackSelected.classList.toggle('track-selected-title-text', isSelected);
     setSelectedTrack(track);
     resetPathLines();
-    isSelected ? enableGenerateButton() : disableGenerateButton();
+    isSelected && !isCustomMode() ? enableGenerateButton() : disableGenerateButton();
 
     allIcons.forEach((el) => {
         if (el === icon && isSelected) {

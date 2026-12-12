@@ -86,10 +86,28 @@ header span {
   z-index: 0;
 }
 
+.track-icons-layer.custom-mode .track-icon.iconNotSelected {
+  z-index: 25;
+}
+
 .track-icon.path {
   transform: scale(1.2);
   z-index: 30;
   /* filter: drop-shadow(0 0 15px black); */
+}
+
+@keyframes iconOptionPulse {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.67);
+  }
+}
+
+.track-icon.iconOptionPulse {
+  animation: iconOptionPulse 0.8s ease-in-out infinite alternate;
+  z-index: 40;
 }
 
 .path-lines-layer {
@@ -215,6 +233,52 @@ header span {
   transition: opacity 0.2s ease;
 }
 
+.custom-controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 650px;
+  margin-top: 0.75rem;
+}
+
+.custom-controls[hidden] {
+  display: none;
+}
+
+.custom-back-button,
+.custom-clear-button,
+.custom-done-button {
+  padding: 6px 18px;
+  font-size: 0.95rem;
+  font-weight: bold;
+  background-color: #2a2a2a;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.custom-done-button {
+  margin-left: 1.5rem;
+}
+
+.custom-back-button:hover:not(:disabled),
+.custom-clear-button:hover:not(:disabled),
+.custom-done-button:hover:not(:disabled) {
+  background-color: #8b0000;
+  border-color: yellow;
+  color: yellow;
+}
+
+.custom-back-button:disabled,
+.custom-clear-button:disabled,
+.custom-done-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
 .path-results-text {
   display: flex;
   flex-direction: column;
@@ -274,7 +338,7 @@ header span {
 .track-arrow,
 .track-right,
 .single-track-text {
-  font-size: clamp(1.0rem, 1.5vw + 0.5rem, 2rem);
+  font-size: clamp(0.85rem, 1vw + 0.35rem, 1.25rem);
   font-weight: bold;
   font-style: italic;
   color: white;

@@ -8,7 +8,7 @@ export function resetPathResultsList() {
   pathResultsText.innerHTML = "";
 }
 
-export function renderPathResultsList(pathModeValue: string, path: string[]) {
+export function renderPathResultsList(pathModeValue: string, path: string[], customTitle?: string) {
   resetPathResultsList();
   const pathResultsText = document.querySelector(".path-results-text");
   if (!pathResultsText) return;
@@ -23,7 +23,9 @@ export function renderPathResultsList(pathModeValue: string, path: string[]) {
   const title = document.createElement("div");
   title.className = "path-results-title";
   const titleText = document.createElement("h1");
-  if (pathModeValue === "gp") {
+  if (customTitle !== undefined) {
+    titleText.innerText = customTitle;
+  } else if (pathModeValue === "gp") {
     // special condition for Grand Prix / Cup
     titleText.innerText = generateRaceName("4gp");
   } else if (pathModeValue === "kt") {

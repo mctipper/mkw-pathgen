@@ -27,7 +27,13 @@ export function scaleCircle(mapImg: HTMLImageElement): number {
     return mapImg.height / 15;
 }
 
-export async function renderPathLines(path: string[]) {
+export type RenderPathLinesOptions = {
+    animate?: boolean;
+    applyPathClass?: boolean;
+};
+
+export async function renderPathLines(path: string[], options: RenderPathLinesOptions = {}) {
+    const { animate = true, applyPathClass = true } = options;
     // invalidate previous (if any)
     const drawId = ++currentDrawId;
     const svg = document.querySelector('.path-lines-layer') as SVGSVGElement;
@@ -38,7 +44,7 @@ export async function renderPathLines(path: string[]) {
 
     // reset all previous
     svg.innerHTML = '';
-    resetPathIcons(path);
+    resetPathIcons(applyPathClass ? path : []);
 
     // centre of each icon, using the images to ensure scaling issues are handled
     const getCenter = (el: HTMLElement): [number, number] => {
@@ -75,7 +81,7 @@ export async function renderPathLines(path: string[]) {
 
     const drawLineInstant = (
         x1: number, y1: number, x2: number, y2: number,
-        stroke: string, width: string, opacity: string
+        stroke: string, width: string, opacity: string, dashArray?: string
     ) => {
         if (isCancelled()) return;
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -85,6 +91,7 @@ export async function renderPathLines(path: string[]) {
         path.setAttribute('opacity', opacity);
         path.setAttribute('fill', 'none');
         path.setAttribute('stroke-linecap', 'round');
+        if (dashArray) path.setAttribute('stroke-dasharray', dashArray);
         svg.appendChild(path);
     };
 
@@ -147,7 +154,7 @@ export async function renderPathLines(path: string[]) {
         }
     }
 
-    // animate white and dashed black lines sequentially
+    // draw white and dashed black lines (animated sequentially or instant)
     for (let i = 0; i < path.length - 1; i++) {
         if (isCancelled()) return;
         const fromEl = document.getElementById(path[i]);
@@ -161,23 +168,34 @@ export async function renderPathLines(path: string[]) {
             // single-track, draw a circle
             const white = createAnimatedCircle(x1, y1, 'white', 10);
             const dashed = createAnimatedCircle(x1, y1, 'black', 2, '6,4');
-            const radius = mapImg.height / 15;
-            const length = 2 * Math.PI * radius;
 
-            await Promise.all([
-                animateStrokeReveal(white, length),
-                animateStrokeReveal(dashed, length)
-            ]);
+            if (!animate) {
+                svg.appendChild(white);
+                svg.appendChild(dashed);
+            } else {
+                const radius = mapImg.height / 15;
+                const length = 2 * Math.PI * radius;
+
+                await Promise.all([
+                    animateStrokeReveal(white, length),
+                    animateStrokeReveal(dashed, length)
+                ]);
+            }
         } else {
             // intermission, draw the link
-            const white = createAnimatedLine(x1, y1, x2, y2, 'white', '10');
-            const dashed = createAnimatedLine(x1, y1, x2, y2, 'black', '2', '6,4');
-            const length = white.getTotalLength();
+            if (!animate) {
+                drawLineInstant(x1, y1, x2, y2, 'white', '10', '1');
+                drawLineInstant(x1, y1, x2, y2, 'black', '2', '1', '6,4');
+            } else {
+                const white = createAnimatedLine(x1, y1, x2, y2, 'white', '10');
+                const dashed = createAnimatedLine(x1, y1, x2, y2, 'black', '2', '6,4');
+                const length = white.getTotalLength();
 
-            await Promise.all([
-                animateStrokeReveal(white, length),
-                animateStrokeReveal(dashed, length)
-            ]);
+                await Promise.all([
+                    animateStrokeReveal(white, length),
+                    animateStrokeReveal(dashed, length)
+                ]);
+            }
         }
     }
 }
