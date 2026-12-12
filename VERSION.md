@@ -54,3 +54,13 @@ Design:
 
 - Redesigned desktop layout into a viewport-locked two-column view with the map on the left and fixed controls above a scrollable results list on the right.
 - Stacked the map above controls and results on narrower/mobile viewports while keeping map overlays aligned.
+
+### v1.3.0
+
+Feature:
+
+- Allow custom traversals of any length via interactive map.
+
+Design:
+
+- Reduced track list font size across all modes.

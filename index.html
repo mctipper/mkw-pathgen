@@ -43,6 +43,7 @@
                 <select class="path-options-dropdown" required>
                   <option value="gp" default>Grand Prix</option>
                   <option value="kt">Knockout Tour</option>
+                  <option value="custom">Custom</option>
                   <optgroup label="---VS Mode---"></optgroup>
                   <option value="vs3">3 Races</option>
                   <option value="vs4">4 Races</option>
@@ -60,6 +61,11 @@
               </div>
             </div>
           </div>
+        </div>
+        <div class="custom-controls" hidden>
+          <button type="button" class="custom-back-button" disabled>Back</button>
+          <button type="button" class="custom-clear-button" disabled>Clear</button>
+          <button type="button" class="custom-done-button" disabled>Done</button>
         </div>
         <div class="path-results-text" id="generated-path"></div>
       </div>

@@ -27,3 +27,17 @@ export function generateRaceName(raceKey: string): string {
 
     return `${firstHalf} ${secondHalf}`;
 }
+
+/**
+ * Maps a custom race count (>= 1) to its race_terms.json threshold key.
+ */
+export function getCustomRaceThresholdKey(races: number): string {
+    if (races <= 3) return '3';
+    if (races === 4) return '4';
+    if (races === 5) return '5';
+    if (races <= 7) return '6';
+    if (races <= 11) return '8';
+    if (races <= 15) return '12';
+    if (races <= 31) return '16';
+    return '32';
+}

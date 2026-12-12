@@ -3,7 +3,8 @@ import { syncElementToImage, syncIconsToImage } from './ui/syncToBase';
 import { renderTrackIcons } from './ui/renderTrackIcons';
 import { disableGenerateButton } from './ui/toggleGenerateButton';
 import { handleGenerateButtonClick } from './logic/handleGenerateButtonClick';
-import { updateSingleTrackCheckboxState } from './logic/handleDropdownSelect';
+import { handlePathModeChange, initPathModeState } from './logic/handleDropdownSelect';
+import { handleCustomBack, handleCustomDone, isCustomMode, resetCustomTraversal } from './logic/customTraverse';
 import { initTrackMapStore } from './stores/TrackMapStore';
 import { initRaceNameStore } from './stores/RaceNameStore';
 
@@ -62,10 +63,24 @@ async function init() {
   ));
 
   // override because html default not applying
-  updateSingleTrackCheckboxState(pathModeSelect.value, includeSingleTrackCheck);
+  initPathModeState(pathModeSelect.value, includeSingleTrackCheck);
+
   pathModeSelect.addEventListener('change', () =>
-    updateSingleTrackCheckboxState(pathModeSelect.value, includeSingleTrackCheck)
+    handlePathModeChange(pathModeSelect.value, includeSingleTrackCheck)
   );
+
+  selectedTrackEndCheck.addEventListener('change', () => {
+    if (isCustomMode()) {
+      resetCustomTraversal();
+    }
+  });
+
+  const customBackButton = document.querySelector<HTMLButtonElement>('.custom-back-button');
+  const customClearButton = document.querySelector<HTMLButtonElement>('.custom-clear-button');
+  const customDoneButton = document.querySelector<HTMLButtonElement>('.custom-done-button');
+  customBackButton?.addEventListener('click', handleCustomBack);
+  customClearButton?.addEventListener('click', resetCustomTraversal);
+  customDoneButton?.addEventListener('click', handleCustomDone);
 
   // sync to base image size
   function sync() {
