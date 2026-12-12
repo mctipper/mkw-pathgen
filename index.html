@@ -7,8 +7,8 @@
   <title>Mario Kart World Path Generator</title>
   <link rel="icon" href="/mkw-pathgen/favicon.ico" type="image/x-icon" />
   <link href="https://fonts.cdnfonts.com/css/super-mario-256" rel="stylesheet">
-  <script type="module" crossorigin src="/mkw-pathgen/assets/index-CRm_Lrhh.js"></script>
-  <link rel="stylesheet" crossorigin href="/mkw-pathgen/assets/index-DoRU1KsJ.css">
+  <script type="module" crossorigin src="/mkw-pathgen/assets/index-BWRPCaub.js"></script>
+  <link rel="stylesheet" crossorigin href="/mkw-pathgen/assets/index-B-Pk5sv9.css">
 </head>
 
 <body>
@@ -24,42 +24,48 @@
       Path Generator
     </header>
 
-    <div class="map-wrapper">
-      <img src="/mkw-pathgen/images/raw_mkw_map.png" alt="Map" class="base-map" />
-      <svg class="path-lines-layer"></svg>
-      <div class="track-icons-layer"></div>
-      <div class="map-controls">
-        <div class="control-row-full">
-          <button class="generate-button" disabled>GENERATE PATH</button>
-        </div>
-        <div class="control-col">
-          <div class="selected-track-text">Select a track!</div>
-        </div>
-        <div class="control-col">
-          <div class="dropdown-row">
-            <select class="path-options-dropdown" required>
-              <option value="gp" default>Grand Prix</option>
-              <option value="kt">Knockout Tour</option>
-              <optgroup label="---VS Mode---"></optgroup>
-              <option value="vs3">3 Races</option>
-              <option value="vs4">4 Races</option>
-              <option value="vs5">5 Races</option>
-              <option value="vs6">6 Races</option>
-              <option value="vs8">8 Races</option>
-              <option value="vs12">12 Races</option>
-              <option value="vs16">16 Races</option>
-              <option value="vs32">32 Races</option>
-            </select>
-          </div>
-          <div class="checkbox-row">
-            <label><input type="checkbox" class="selected-track-end" />End with Selected</label>
-            <label><input type="checkbox" class="include-single-track" />Include Single-Track Race(s)</label>
-          </div>
-        </div>
-        <div class="control-row-full path-results-text" id="generated-path"></div>
+    <main class="main-content">
+      <div class="map-wrapper">
+        <img src="/mkw-pathgen/images/raw_mkw_map.png" alt="Map" class="base-map" />
+        <svg class="path-lines-layer"></svg>
+        <div class="track-icons-layer"></div>
       </div>
 
-    </div>
+      <div class="map-controls">
+        <div class="controls-top">
+          <div class="control-row-full">
+            <button class="generate-button" disabled>GENERATE PATH</button>
+          </div>
+          <div class="controls-options">
+            <div class="control-col">
+              <div class="selected-track-text">Select a track!</div>
+            </div>
+            <div class="control-col">
+              <div class="dropdown-row">
+                <select class="path-options-dropdown" required>
+                  <option value="gp" default>Grand Prix</option>
+                  <option value="kt">Knockout Tour</option>
+                  <optgroup label="---VS Mode---"></optgroup>
+                  <option value="vs3">3 Races</option>
+                  <option value="vs4">4 Races</option>
+                  <option value="vs5">5 Races</option>
+                  <option value="vs6">6 Races</option>
+                  <option value="vs8">8 Races</option>
+                  <option value="vs12">12 Races</option>
+                  <option value="vs16">16 Races</option>
+                  <option value="vs32">32 Races</option>
+                </select>
+              </div>
+              <div class="checkbox-row">
+                <label><input type="checkbox" class="selected-track-end" />End with Selected</label>
+                <label><input type="checkbox" class="include-single-track" />Include Single-Track Race(s)</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="path-results-text" id="generated-path"></div>
+      </div>
+    </main>
   </div>
 
 </body>
