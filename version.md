@@ -37,3 +37,13 @@ Feature:
 Design:
 
 - Minor changes to track icon rendering, sizing, etc.
+
+#### v1.1.3
+
+Feature:
+
+- Added "2 laps" suffix to Koopa Troopa Beach when not Grand Prix or Knockout Rally.
+
+Fix:
+
+- Fixed devcontainer build ordering.
