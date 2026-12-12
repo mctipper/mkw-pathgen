@@ -6,23 +6,20 @@ export function syncElementToImage(
     image: HTMLImageElement
 ) {
     requestAnimationFrame(() => {
-        const rect = image.getBoundingClientRect();
+        const imageRect = image.getBoundingClientRect();
+        const containerRect = (element.offsetParent as HTMLElement | null)?.getBoundingClientRect()
+            ?? element.parentElement?.getBoundingClientRect();
 
-        element.style.width = `${rect.width}px`;
-        element.style.height = `${rect.height}px`;
-        element.style.left = `${rect.left + window.scrollX}px`;
-        // element.style.top = `${rect.top + window.scrollY}px`; // top is offset because of header
-    });
-}
+        element.style.width = `${imageRect.width}px`;
+        element.style.height = `${imageRect.height}px`;
 
-
-export function syncElementWidthToImage(
-    element: HTMLElement,
-    image: HTMLImageElement
-) {
-    requestAnimationFrame(() => {
-        const rect = image.getBoundingClientRect();
-        element.style.width = `${rect.width}px`;
+        if (containerRect) {
+            element.style.left = `${imageRect.left - containerRect.left}px`;
+            element.style.top = `${imageRect.top - containerRect.top}px`;
+        } else {
+            element.style.left = `${imageRect.left + window.scrollX}px`;
+            element.style.top = `${imageRect.top + window.scrollY}px`;
+        }
     });
 }
 
